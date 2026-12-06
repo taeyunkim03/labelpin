@@ -29,16 +29,18 @@ OUT = Path(__file__).parent / "images"
 TMP = OUT / "_parts"
 DPI = 110
 
+# Common immune cell type names, as used by public PBMC references. The points
+# they are attached to are random.
 NAMES = [
-    "CD4+Tn", "CD8+Tn", "CD8+Imm/RTE", "CD4+Tcm", "CD4+Tem", "Th17", "CD4+Treg",
-    "cTfh", "PLZF+CD4+T", "MAIT-like", "CD4+CTL", "CD8+IFNG+", "CD8+Tem", "NKT",
-    "CD16lo NK", "CD16+NK", "MKI67+T", "MKI67+NK", "Bn", "Bmem", "PB", "cMono",
-    "ncMono", "cDC1", "cDC2", "pDC", "HSPC",
+    "CD4 Naive", "CD4 TCM", "CD4 TEM", "CD4 CTL", "CD4 Proliferating", "Treg",
+    "CD8 Naive", "CD8 TCM", "CD8 TEM", "CD8 Proliferating", "MAIT", "gdT", "dnT",
+    "NK", "NK CD56bright", "NK Proliferating", "ILC", "B naive", "B intermediate",
+    "B memory", "Plasmablast", "CD14 Mono", "CD16 Mono", "cDC1", "cDC2", "pDC", "HSPC",
 ]  # fmt: skip
 
 
 def synthetic_adata() -> ad.AnnData:
-    """Fake embedding with 27 clusters that carry immune cell type names."""
+    """Random points in 27 clusters, named after common immune cell types."""
     coords, groups = lp.datasets.blobs(27, 40000, seed=3)
     codes = np.array([int(g.split()[-1]) - 1 for g in groups])
     obs = pd.DataFrame({"cell_type": pd.Categorical.from_codes(codes, categories=NAMES)})

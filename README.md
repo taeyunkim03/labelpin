@@ -4,7 +4,7 @@ Cluster labels for single-cell UMAP plots that you can drag in a notebook and th
 
 ![The same embedding labeled by scanpy and by labelpin](https://raw.githubusercontent.com/taeyunkim03/labelpin/main/docs/images/before_after.png)
 
-Both panels show the same made-up embedding with 27 clusters. The left one uses scanpy's `legend_loc="on data"`. The right one is labelpin with no manual changes.
+Both panels show the same made-up embedding with 27 clusters. The points are random and the names are common immune cell type names. The left one uses scanpy's `legend_loc="on data"`. The right one is labelpin with no manual changes.
 
 ## Why
 
